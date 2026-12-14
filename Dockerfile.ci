@@ -10,7 +10,10 @@ RUN apk add --no-cache \
     clang${LLVM_MAJOR} \
     llvm${LLVM_MAJOR} \
     lld${LLVM_MAJOR} \
- && ln -sf /usr/lib/llvm${LLVM_MAJOR}/bin/clang /usr/bin/clang-${LLVM_MAJOR} \
- && ln -sf /usr/lib/llvm${LLVM_MAJOR}/bin/clang++ /usr/bin/clang++-${LLVM_MAJOR} \
- && ln -sf /usr/lib/llvm${LLVM_MAJOR}/bin/ld.lld /usr/bin/ld.lld-${LLVM_MAJOR} \
- && ln -sf /usr/lib/llvm${LLVM_MAJOR}/bin/llvm-objcopy /usr/bin/llvm-objcopy-${LLVM_MAJOR}
+ && ln -sf "$(command -v clang)" /usr/bin/clang-${LLVM_MAJOR} \
+ && ln -sf "$(command -v clang++)" /usr/bin/clang++-${LLVM_MAJOR} \
+ && ln -sf "$(command -v ld.lld)" /usr/bin/ld.lld-${LLVM_MAJOR} \
+ && ln -sf "$(command -v llvm-objcopy)" /usr/bin/llvm-objcopy-${LLVM_MAJOR} \
+ && clang-${LLVM_MAJOR} --version \
+ && ld.lld-${LLVM_MAJOR} --version \
+ && llvm-objcopy-${LLVM_MAJOR} --version

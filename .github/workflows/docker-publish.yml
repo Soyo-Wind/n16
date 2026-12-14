@@ -3,7 +3,7 @@ name: Build CI Docker Image
 on:
   push:
     branches:
-      - root
+      - main
     paths:
       - 'Dockerfile.ci'
       - '.github/workflows/docker-publish.yml'
@@ -11,7 +11,7 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository }}-ci # ghcr.io/soyo-wind/n7-ci
+  IMAGE_NAME: ${{ github.repository }}-ci # ghcr.io/soyo-wind/n16-ci
 
 jobs:
   build-and-push:

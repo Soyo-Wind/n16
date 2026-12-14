@@ -3,14 +3,20 @@ FROM ubuntu:24.04
 ENV DEBIAN_FRONTEND=noninteractive
 ARG LLVM_MAJOR=22
 
+# 1. 基本ツールと QEMU・Python を先にインストール
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
     curl \
     gnupg \
+    lsb-release \
+    software-properties-common \
     git \
     python3 \
     qemu-system-x86 \
-    clang-${LLVM_MAJOR} \
-    llvm-${LLVM_MAJOR} \
-    lld-${LLVM_MAJOR} \
+ && rm -rf /var/lib/apt/lists/*
+
+RUN curl -fsSL https://apt.llvm.org/llvm.sh -o /tmp/llvm.sh \
+ && chmod +x /tmp/llvm.sh \
+ && /tmp/llvm.sh ${LLVM_MAJOR} \
+ && rm -f /tmp/llvm.sh \
  && rm -rf /var/lib/apt/lists/*

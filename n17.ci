@@ -10,7 +10,7 @@ RUN apk add --no-cache \
     curl \
     xz
 
-RUN cargo install --locked cargo-zigbuild --version 1.88.0
+RUN cargo install --locked cargo-zigbuild --version 0.25.0
 
 RUN rustup target add \
     x86_64-unknown-linux-gnu \

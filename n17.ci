@@ -2,8 +2,6 @@ FROM rust:1.83-alpine
 
 ENV CARGO_TERM_COLOR=always
 
-# 1. 必要なパッケージをインストール
-# Alpineでは zig が公式リポジトリから直接入ります
 RUN apk add --no-cache \
     build-base \
     mingw-w64-gcc \
@@ -12,10 +10,8 @@ RUN apk add --no-cache \
     curl \
     xz
 
-# 2. cargo-zigbuild のインストール
-RUN cargo install --locked cargo-zigbuild
+RUN cargo install --locked cargo-zigbuild --version 0.20.1
 
-# 3. macOS (aarch64-apple-darwin) ビルド用のSDKを配置（不要なら削除可）
 ARG MACOS_SDK_VERSION=14.5
 ENV SDKROOT=/opt/MacOSX${MACOS_SDK_VERSION}.sdk
 RUN mkdir -p /opt && \
@@ -23,7 +19,6 @@ RUN mkdir -p /opt && \
     tar -xf /tmp/macos-sdk.tar.xz -C /opt && \
     rm /tmp/macos-sdk.tar.xz
 
-# 4. Rustターゲットの追加
 RUN rustup target add \
     x86_64-unknown-linux-gnu \
     aarch64-unknown-linux-gnu \

@@ -1,4 +1,4 @@
-name: Build CI n7
+name: Build CI Images
 
 on:
   push:
@@ -11,7 +11,6 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository_owner }}/n7-ci
 
 jobs:
   build-and-push:
@@ -19,6 +18,14 @@ jobs:
     permissions:
       contents: read
       packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - dockerfile: ./n7.ci
+            image_name: n7-ci
+          - dockerfile: ./n17.ci
+            image_name: n17-ci
 
     steps:
       - name: Checkout repository
@@ -39,7 +46,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v6
         with:
-          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          images: ${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ matrix.image_name }}
           tags: |
             type=raw,value=latest,enable={{is_default_branch}}
             type=sha
@@ -48,9 +55,9 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: .
-          file: ./n7.ci
+          file: ${{ matrix.dockerfile }}
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=${{ matrix.image_name }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.image_name }}

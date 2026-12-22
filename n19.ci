@@ -1,5 +1,7 @@
 FROM debian:latest
 
-RUN apt-get --no-install-recommends \
+RUN apt-get update
+
+RUN apt-get -y --no-install-recommends \
     yosys nodejs npm \
     iverilog

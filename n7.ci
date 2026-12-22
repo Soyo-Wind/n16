@@ -2,6 +2,8 @@ FROM alpine:latest
 
 ARG LLVM_MAJOR=22
 
+RUN apk update
+
 RUN apk add --no-cache \
     bash \
     git \

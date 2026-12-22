@@ -1,0 +1,7 @@
+FROM alpine:latest
+
+ARG LLVM_MAJOR=22
+
+RUN apk add --no-cache \
+    yosys nodejs npm \
+    iverilog

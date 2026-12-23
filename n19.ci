@@ -4,6 +4,7 @@ RUN apt-get update
 
 RUN apt-get install -y --no-install-recommends \
     yosys nodejs npm \
-    iverilog
+    iverilog \
+    nextpnr-ecp5
 
 RUN npm install -g netlistsvg
